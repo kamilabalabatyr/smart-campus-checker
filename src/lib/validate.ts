@@ -35,7 +35,7 @@ export function validateInput(
   if (duration <= 0 || duration > MAX_BOOKING_MINUTES) {
     return {
       reasonCode: "INVALID_DURATION",
-      message: `Duration must be between 1 and ${MAX_BOOKING_MINUTES} minutes.`,
+      message: `Duration must be between 1 and ${MAX_BOOKING_MINUTES} minutes. You entered ${duration}.`,
     };
   }
   if (start <= now) {

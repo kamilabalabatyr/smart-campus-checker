@@ -25,6 +25,20 @@ describe("validateInput", () => {
     assert.equal(error.reasonCode, "INVALID_DURATION");
   });
 
+  it("shows the entered value in the message for duration 121 (#2)", () => {
+    const error = validateInput(NOW, 700, 121);
+    assert.ok(error);
+    assert.equal(error.reasonCode, "INVALID_DURATION");
+    assert.equal(error.message, "Duration must be between 1 and 120 minutes. You entered 121.");
+  });
+
+  it("shows the entered value in the message for duration 0 (#2)", () => {
+    const error = validateInput(NOW, 700, 0);
+    assert.ok(error);
+    assert.equal(error.reasonCode, "INVALID_DURATION");
+    assert.equal(error.message, "Duration must be between 1 and 120 minutes. You entered 0.");
+  });
+
   it("rejects a start equal to now with START_NOT_AFTER_NOW", () => {
     const error = validateInput(NOW, NOW, 60);
     assert.ok(error);
